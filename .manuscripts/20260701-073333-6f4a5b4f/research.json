@@ -1,0 +1,217 @@
+{
+  "api_name": "g2",
+  "novelty_score": 8,
+  "alternatives": [],
+  "gaps": [],
+  "patterns": [],
+  "recommendation": "proceed",
+  "researched_at": "2026-07-01T12:56:36Z",
+  "novel_features": [
+    {
+      "name": "Battlecard Generator",
+      "command": "battlecard",
+      "description": "Generate a one-shot competitive battlecard for your product idea against a named incumbent: ratings, segment breakdown, switching flow, and review-count maturity in one table.",
+      "rationale": "Requires a local join across synced products, ratings, reviews (switched_from_products, feature_ratings, company_segment_name), and competitors that no single G2 endpoint returns.",
+      "example": "g2-pp-cli battlecard my-observability-platform solarwinds-observability-cloud --json",
+      "why_it_matters": "Reach for this first when validating a new product idea against a named incumbent — it's the single command that answers 'does the market data support or challenge this positioning'.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Switching-Flow Matrix",
+      "command": "categories switching-matrix",
+      "description": "Build a category-wide graph of which vendors are losing customers to which other vendors, aggregated from every review's switching data.",
+      "rationale": "Aggregates the switched_from_products field across every review of every product in a category into a many-to-many win/loss graph — the richest field in the API for competitive displacement, unreachable via any single call.",
+      "example": "g2-pp-cli categories switching-matrix it-infrastructure-monitoring --json",
+      "why_it_matters": "Use this for a whole-category view of who's winning and losing share. For a single named pair, use battlecard instead — it's faster and more readable for two products.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Feature-Rating Comparison Heatmap",
+      "command": "products feature-compare",
+      "description": "Compare feature-level satisfaction ratings across two or more named products in one heatmap.",
+      "rationale": "Extracts and aggregates the nested feature_ratings field from the market_intelligence review serializer across N products into a per-feature comparison table — no endpoint pre-aggregates this across products.",
+      "example": "g2-pp-cli products feature-compare my-observability-platform solarwinds-observability-cloud datadog --json",
+      "why_it_matters": "Use for a deep feature-by-feature comparison across two or more named products. For a full narrative comparison of one target vs one incumbent, use battlecard instead.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Category Market-Map \u0026 Maturity Benchmark",
+      "command": "categories market-map",
+      "description": "Plot every vendor in a category by satisfaction vs review-count maturity to build a self-derived market landscape.",
+      "rationale": "Joins categories, products, and ratings locally to compute a satisfaction-vs-market-presence positioning table — distinct from G2's own paid Grid quadrant, and available without a Grid entitlement.",
+      "example": "g2-pp-cli categories market-map it-infrastructure-monitoring --json",
+      "why_it_matters": "Use this when scoping category entry or sizing a competitive landscape. This is a locally-computed proxy, not G2's official paid Grid quadrant — for that, use reports \u003cproduct_id\u003e (entitlement-gated).",
+      "group": "Market landscape"
+    },
+    {
+      "name": "Segment Satisfaction Trend",
+      "command": "products segment-trend",
+      "description": "Track a product's satisfaction trend broken out by company size segment (Small-Business, Mid-Market, Enterprise) across repeated syncs.",
+      "rationale": "Aggregates locally-synced reviews.company_segment plus star ratings across sync timestamps into a per-segment trend line — a product's aggregate rating hides exactly this signal.",
+      "example": "g2-pp-cli products segment-trend solarwinds-observability-cloud --segment enterprise --json",
+      "why_it_matters": "Use when a product's overall rating looks stable but you suspect one segment is souring. For unsegmented rating history, use product-ratings \u003cproduct_id\u003e instead.",
+      "group": "Market landscape"
+    },
+    {
+      "name": "Research Board Digest",
+      "command": "boards digest",
+      "description": "Get a current-state summary of every product on a saved G2 Research Board, highlighting what changed since the last sync. Known gap: requires G2OAuth in addition to a bearer token; expect 401/403 until implemented.",
+      "rationale": "Joins the locally-mirrored board membership table with products and ratings to produce a per-member summary — turns a static G2 saved list into a 'what changed since last week' tool.",
+      "example": "g2-pp-cli boards digest my-watchlist-board --json",
+      "why_it_matters": "Use this for a weekly check-in on a saved competitor watchlist instead of re-reading each product page from memory.",
+      "group": "Market landscape"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Battlecard Generator",
+      "command": "battlecard",
+      "description": "Generate a one-shot competitive battlecard for your product idea against a named incumbent: ratings, segment breakdown, switching flow, and review-count maturity in one table.",
+      "rationale": "Requires a local join across synced products, ratings, reviews (switched_from_products, feature_ratings, company_segment_name), and competitors that no single G2 endpoint returns.",
+      "example": "g2-pp-cli battlecard my-observability-platform solarwinds-observability-cloud --json",
+      "why_it_matters": "Reach for this first when validating a new product idea against a named incumbent — it's the single command that answers 'does the market data support or challenge this positioning'.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Switching-Flow Matrix",
+      "command": "categories switching-matrix",
+      "description": "Build a category-wide graph of which vendors are losing customers to which other vendors, aggregated from every review's switching data.",
+      "rationale": "Aggregates the switched_from_products field across every review of every product in a category into a many-to-many win/loss graph — the richest field in the API for competitive displacement, unreachable via any single call.",
+      "example": "g2-pp-cli categories switching-matrix it-infrastructure-monitoring --json",
+      "why_it_matters": "Use this for a whole-category view of who's winning and losing share. For a single named pair, use battlecard instead — it's faster and more readable for two products.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Feature-Rating Comparison Heatmap",
+      "command": "products feature-compare",
+      "description": "Compare feature-level satisfaction ratings across two or more named products in one heatmap.",
+      "rationale": "Extracts and aggregates the nested feature_ratings field from the market_intelligence review serializer across N products into a per-feature comparison table — no endpoint pre-aggregates this across products.",
+      "example": "g2-pp-cli products feature-compare my-observability-platform solarwinds-observability-cloud datadog --json",
+      "why_it_matters": "Use for a deep feature-by-feature comparison across two or more named products. For a full narrative comparison of one target vs one incumbent, use battlecard instead.",
+      "group": "Competitive intelligence"
+    },
+    {
+      "name": "Category Market-Map \u0026 Maturity Benchmark",
+      "command": "categories market-map",
+      "description": "Plot every vendor in a category by satisfaction vs review-count maturity to build a self-derived market landscape.",
+      "rationale": "Joins categories, products, and ratings locally to compute a satisfaction-vs-market-presence positioning table — distinct from G2's own paid Grid quadrant, and available without a Grid entitlement.",
+      "example": "g2-pp-cli categories market-map it-infrastructure-monitoring --json",
+      "why_it_matters": "Use this when scoping category entry or sizing a competitive landscape. This is a locally-computed proxy, not G2's official paid Grid quadrant — for that, use reports \u003cproduct_id\u003e (entitlement-gated).",
+      "group": "Market landscape"
+    },
+    {
+      "name": "Segment Satisfaction Trend",
+      "command": "products segment-trend",
+      "description": "Track a product's satisfaction trend broken out by company size segment (Small-Business, Mid-Market, Enterprise) across repeated syncs.",
+      "rationale": "Aggregates locally-synced reviews.company_segment plus star ratings across sync timestamps into a per-segment trend line — a product's aggregate rating hides exactly this signal.",
+      "example": "g2-pp-cli products segment-trend solarwinds-observability-cloud --segment enterprise --json",
+      "why_it_matters": "Use when a product's overall rating looks stable but you suspect one segment is souring. For unsegmented rating history, use product-ratings \u003cproduct_id\u003e instead.",
+      "group": "Market landscape"
+    },
+    {
+      "name": "Research Board Digest",
+      "command": "boards digest",
+      "description": "Get a current-state summary of every product on a saved G2 Research Board, highlighting what changed since the last sync. Known gap: requires G2OAuth in addition to a bearer token; expect 401/403 until implemented.",
+      "rationale": "Joins the locally-mirrored board membership table with products and ratings to produce a per-member summary — turns a static G2 saved list into a 'what changed since last week' tool.",
+      "example": "g2-pp-cli boards digest my-watchlist-board --json",
+      "why_it_matters": "Use this for a weekly check-in on a saved competitor watchlist instead of re-reading each product page from memory.",
+      "group": "Market landscape"
+    }
+  ],
+  "auth": {
+    "canonical_env_var": "G2_API_TOKEN"
+  },
+  "narrative": {
+    "display_name": "G2",
+    "headline": "Turn G2's official review and ratings API into instant competitive battlecards, switching-flow graphs, and category market maps — not just endpoint mirrors.",
+    "value_prop": "G2's Data API gives you products, ratings, segmented reviews, and switching data — but only one product idea's worth of research at a time via the web UI. This CLI mirrors it locally so you can join across products, categories, and syncs to answer the marketing-research question that actually matters: does the market data support or challenge my new product idea against a named incumbent.",
+    "auth_narrative": "G2's Developer Portal presents a self-serve 'create token' flow, but real access to product/review/Buyer Intent data requires an active G2 commercial subscription (e.g. G2 Marketing Solutions) — it is not a free anonymous-signup API. Set `G2_API_TOKEN` to your Bearer token once you have one from your G2 account team or the Developer Portal. Some resources (Grid reports, Buyer Intent/Market Signals, the beta Data Solutions endpoint) require additional entitlements beyond a base token and will return an honest 403 if your plan doesn't include them.",
+    "quickstart": [
+      {
+        "command": "g2-pp-cli doctor --dry-run",
+        "comment": "Verify the binary and config resolve before touching the network."
+      },
+      {
+        "command": "g2-pp-cli products get --filter-query \"observability\" --json",
+        "comment": "Find G2 product IDs/slugs in a category to use in later commands."
+      },
+      {
+        "command": "g2-pp-cli battlecard my-observability-platform solarwinds-observability-cloud --json",
+        "comment": "The flagship workflow: one command, full competitive comparison."
+      },
+      {
+        "command": "g2-pp-cli sync --resources products,reviews --json",
+        "comment": "Sync the local store before running category-wide or historical-trend commands."
+      },
+      {
+        "command": "g2-pp-cli categories market-map it-infrastructure-monitoring --json",
+        "comment": "Map the competitive landscape of an entire category."
+      }
+    ],
+    "troubleshoots": [
+      {
+        "symptom": "401 Bad Credentials on every request",
+        "fix": "Set G2_API_TOKEN to a valid Bearer token from your G2 Developer Portal / account team. A self-serve-looking token page does not guarantee working API access without a paid subscription."
+      },
+      {
+        "symptom": "403 on grid-report, buyer-intent, or market-signals commands",
+        "fix": "These require additional G2 entitlements beyond a base API token (Grid quadrant access, Buyer Intent licensing). Run g2-pp-cli whoami --json and check with your G2 account team which entitlements are active."
+      },
+      {
+        "symptom": "403 on data-solutions reviews command",
+        "fix": "The Data Solutions endpoint is in beta and requires the ds_reviews.read scope specifically — check with your G2 account team."
+      },
+      {
+        "symptom": "429 or requests suddenly failing",
+        "fix": "G2's API has a global rate limit of 100 requests/sec; exceeding it triggers a 60-second lockout. Reduce --max-pages or add delay between sync runs."
+      },
+      {
+        "symptom": "battlecard or market-map commands return empty",
+        "fix": "Run sync --resources products,reviews,categories first — these commands read from the local store, not live API calls."
+      }
+    ],
+    "when_to_use": "Use this CLI when doing marketing or product-positioning research that needs G2's ratings and review data joined across multiple products or an entire category — validating a new product idea against a named incumbent, building a sales battlecard, or mapping a category's competitive landscape. It's the right tool whenever the question is comparative ('how do we stack up against X') rather than a single product lookup.",
+    "anti_triggers": [
+      "Do not use this CLI to scrape or reverse-engineer www.g2.com's consumer web pages — it only talks to the official data.g2.com API and requires a real token.",
+      "Do not use this CLI for writing/submitting reviews on behalf of end users — the review-submission endpoint exists in the spec but is out of scope for a competitive-research tool.",
+      "Do not use this CLI as a source of real-time buyer-intent lead scoring for sales outreach without confirming your G2 plan includes Buyer Intent entitlements — free-tier tokens will get 403s.",
+      "Do not treat the locally-computed category market-map as G2's official paid Grid quadrant score — they are different calculations; use reports \u003cproduct_id\u003e for the official (entitlement-gated) Grid data."
+    ],
+    "recipes": [
+      {
+        "title": "Validate a new product idea against an incumbent",
+        "command": "g2-pp-cli battlecard my-new-product solarwinds-observability-cloud --json --select target.star_rating,incumbent.star_rating,switching_summary",
+        "explanation": "Pulls a narrowed battlecard view — just the headline ratings and switching summary — for a quick go/no-go read."
+      },
+      {
+        "title": "Find every vendor in a category before entering it",
+        "command": "g2-pp-cli categories market-map it-infrastructure-monitoring --json",
+        "explanation": "Lists every vendor in the category with satisfaction-vs-maturity positioning, computed entirely from local synced data."
+      },
+      {
+        "title": "Track a competitor's segment-level satisfaction over time",
+        "command": "g2-pp-cli sync --resources reviews --since 30d \u0026\u0026 g2-pp-cli products segment-trend solarwinds-observability-cloud --segment enterprise --json",
+        "explanation": "Syncs recent reviews then reports the Enterprise-segment satisfaction trend, which the aggregate star rating hides."
+      },
+      {
+        "title": "Compare feature-level ratings across three competitors",
+        "command": "g2-pp-cli products feature-compare my-observability-platform solarwinds-observability-cloud datadog --json",
+        "explanation": "Produces a per-feature heatmap for a positioning deck, drawn from market_intelligence review data."
+      },
+      {
+        "title": "Check what changed on your watchlist this week",
+        "command": "g2-pp-cli boards digest my-watchlist-board --json",
+        "explanation": "Summarizes current ratings/review-count movement for every product on a saved G2 Research Board."
+      }
+    ],
+    "trigger_phrases": [
+      "check G2 reviews for",
+      "compare us to our competitor on G2",
+      "build a battlecard against",
+      "how do we stack up against",
+      "validate my product idea against",
+      "use G2",
+      "run g2"
+    ]
+  }
+}

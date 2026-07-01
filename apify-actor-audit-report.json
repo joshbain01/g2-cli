@@ -1,0 +1,9 @@
+{
+  "dir": "\u003ccli-dir\u003e/g2-pp-cli",
+  "research_dir": "\u003ccli-dir\u003e/20260701-073333-6f4a5b4f",
+  "verdict": "pass",
+  "actors": null,
+  "issues": [
+    "no Apify actor references found, skipping"
+  ]
+}

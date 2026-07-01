@@ -1,0 +1,6 @@
+/g2-pp-cli
+/g2-pp-mcp
+*.db
+*.db-shm
+*.db-wal
+build/

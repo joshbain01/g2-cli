@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-07-01T15:07:23.048154076Z",
+  "printing_press_version": "4.27.1",
+  "api_name": "g2",
+  "cli_name": "g2-pp-cli",
+  "run_id": "20260701-073333-6f4a5b4f",
+  "novel_features": [
+    {
+      "name": "Battlecard Generator",
+      "command": "battlecard",
+      "description": "Generate a one-shot competitive battlecard for your product idea against a named incumbent: ratings, segment breakdown, switching flow, and review-count maturity in one table."
+    },
+    {
+      "name": "Switching-Flow Matrix",
+      "command": "categories switching-matrix",
+      "description": "Build a category-wide graph of which vendors are losing customers to which other vendors, aggregated from every review's switching data."
+    },
+    {
+      "name": "Feature-Rating Comparison Heatmap",
+      "command": "products feature-compare",
+      "description": "Compare feature-level satisfaction ratings across two or more named products in one heatmap."
+    },
+    {
+      "name": "Category Market-Map \u0026 Maturity Benchmark",
+      "command": "categories market-map",
+      "description": "Plot every vendor in a category by satisfaction vs review-count maturity to build a self-derived market landscape."
+    },
+    {
+      "name": "Segment Satisfaction Trend",
+      "command": "products segment-trend",
+      "description": "Track a product's satisfaction trend broken out by company size segment (Small-Business, Mid-Market, Enterprise) across repeated syncs."
+    },
+    {
+      "name": "Research Board Digest",
+      "command": "boards digest",
+      "description": "Get a current-state summary of every product on a saved G2 Research Board, highlighting what changed since the last sync. Known gap: requires G2OAuth in addition to a bearer token; expect 401/403 until implemented."
+    }
+  ]
+}

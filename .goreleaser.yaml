@@ -1,0 +1,51 @@
+version: 2
+project_name: g2-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: g2-pp-cli
+    main: ./cmd/g2-pp-cli
+    binary: g2-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X g2-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: g2-pp-mcp
+    main: ./cmd/g2-pp-mcp
+    binary: g2-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: g2-pp-cli
+    repository:
+      owner: 
+      name: homebrew-tap
+    homepage: "https://github.com//g2-pp-cli"
+    description: "Turn G2's official review and ratings API into instant competitive battlecards, switching-flow graphs, and category market maps — not just endpoint mirrors."
+    install: |
+      bin.install "g2-pp-cli"
+      bin.install "g2-pp-mcp"
